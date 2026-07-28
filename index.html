@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f3ef;
+    color:#333;
+}
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+}
+
+.hero p{
+    margin:15px 0;
+    font-size:20px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#d4af37;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#b8941f;
+}
+
+section{
+    max-width:900px;
+    margin:auto;
+    padding:70px 20px;
+    text-align:center;
+}
+
+.section-title{
+    font-size:35px;
+    color:#b8941f;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-top:20px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:25px;
+}
+
+.box{
+    background:#d4af37;
+    color:white;
+    width:90px;
+    padding:20px;
+    border-radius:12px;
+}
+
+.box h2{
+    font-size:30px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+<div>
+<p>THE WEDDING OF</p>
+<h1>Bintang & Lia</h1>
+<p>Minggu, 06 SEPTEMBER 2026</p>
+<a href="#acara" class="btn">Buka Undangan</a>
+</div>
+</div>
+
+<section>
+<h2 class="section-title">Assalamu'alaikum</h2>
+
+<div class="card">
+<p>
+Dengan memohon rahmat dan ridho Allah SWT,
+kami mengundang Bapak/Ibu/Saudara/i
+untuk hadir dalam acara pernikahan kami.
+</p>
+
+<br>
+
+<h3>Mhd Bintang Haiqal</h3>
+<p>Putra Bapak Chairul & Ibu Alfi Zahra</p>
+
+<h3>&</h3>
+
+<br>
+
+<h3>Nazlia Hanna</h3>
+<p>Putri Bapak Karben & Ibu Elia</p>
+</div>
+</section>
+
+<section id="acara">
+<h2 class="section-title">Detail Acara</h2>
+
+<div class="card">
+<h3>Akad Nikah</h3>
+<p>Minggu, 06 September 2026</p>
+<p>09.00 WIB</p>
+
+<br>
+
+<h3>Resepsi</h3>
+<p>09.00 WIB - Selesai</p>
+
+<br>
+
+<p>Gedung Serbaguna Bahagia</p>
+<p>Tebing Tinggi</p>
+
+</div>
+</section>
+
+<section>
+
+<h2 class="section-title">Hitung Mundur</h2>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">0</h2>
+Hari
+</div>
+
+<div class="box">
+<h2 id="hours">0</h2>
+Jam
+</div>
+
+<div class="box">
+<h2 id="minutes">0</h2>
+Menit
+</div>
+
+<div class="box">
+<h2 id="seconds">0</h2>
+Detik
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Lokasi</h2>
+
+<div class="card">
+
+<iframe
+src="https://www.google.com/maps?q=Monas&output=embed"
+width="100%"
+height="350"
+style="border:0;border-radius:12px;"
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>Terima Kasih</h2>
+<p>Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya.</p>
+
+</footer>
+
+<script>
+
+const targetDate = new Date("SEPTEMBER 06, 2026 09:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
